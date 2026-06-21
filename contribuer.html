@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoTech - Proposer une astuce</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header id="top">
+        <h1>MemoTech</h1>
+        <p>Ta boîte à outils de technicien — simple, rapide, efficace.</p>
+    </header>
+
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="index.html">🌐 Réseau</a>
+            <a href="systeme.html">💻 Système</a>
+            <a href="imprimantes.html">🖨️ Imprimantes</a>
+            <a href="navigateur.html">🌍 Navigateur & Web</a>
+            <a href="contribuer.html" class="active">💡 Proposer</a>
+            <a href="outils.html">🛠️ Outils</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="content">
+            <section>
+                <h2>Proposer une nouvelle astuce</h2>
+                
+                <div class="form-card">
+                    <form id="suggestion-form">
+                        <div class="form-group">
+                            <label for="astuce-title">Titre de l'astuce *</label>
+                            <input type="text" id="astuce-title" class="form-control" placeholder="Ex: Redémarrer le service DNS sous Windows" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="astuce-category">Catégorie *</label>
+                            <select id="astuce-category" class="form-control" required>
+                                <option value="🌐 Réseau">🌐 Réseau</option>
+                                <option value="💻 Système">💻 Système</option>
+                                <option value="🖨️ Imprimantes">🖨️ Imprimantes</option>
+                                <option value="🌍 Navigateur & Web">🌍 Navigateur & Web</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="astuce-desc">Description du problème / de la solution *</label>
+                            <textarea id="astuce-desc" class="form-control" placeholder="Expliquez quand et comment cette astuce s'utilise..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="astuce-code">Commande(s) ou Raccourci(s) clavier</label>
+                            <textarea id="astuce-code" class="form-control form-control-code" placeholder="Entrez la commande à exécuter (ex: ipconfig /renew)"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">➕ Enregistrer la suggestion</button>
+                    </form>
+                </div>
+            </section>
+
+            <section>
+                <h2>Mes suggestions enregistrées</h2>
+                <div id="suggestions-list">
+                    <!-- Les suggestions locales s'afficheront ici en JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Fait avec <span class="heart">❤️</span> par un futur tech — MemoTech évolue à chaque galère résolue.</p>
+    </footer>
+</body>
+</html>

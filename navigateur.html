@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoTech - Navigateur & Web</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header id="top">
+        <h1>MemoTech</h1>
+        <p>Ta boîte à outils de technicien — simple, rapide, efficace.</p>
+    </header>
+
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="index.html">🌐 Réseau</a>
+            <a href="systeme.html">💻 Système</a>
+            <a href="imprimantes.html">🖨️ Imprimantes</a>
+            <a href="navigateur.html" class="active">🌍 Navigateur & Web</a>
+            <a href="contribuer.html">💡 Proposer</a>
+            <a href="outils.html">🛠️ Outils</a>
+        </div>
+    </nav>
+
+    <div class="search-container">
+        <div class="search-wrapper">
+            <input type="text" id="search-input" placeholder="🔍 Rechercher une commande ou une astuce...">
+        </div>
+        <button id="fav-filter-btn" class="fav-filter-btn" title="Filtrer mes favoris">⭐ Favoris</button>
+    </div>
+
+    <div class="container">
+        <main class="content">
+            <section>
+                <h2>Navigateur & Web</h2>
+
+                <article class="astuce">
+                    <h3>Vider le cache du navigateur</h3>
+                    <p>
+                        Très utile après une mise à jour d’application web. Sinon, l’utilisateur reste parfois
+                        sur l’ancienne version des fichiers et voit des choses bizarres.
+                    </p>
+                    <pre><code>Ctrl + Shift + Suppr
+Choisir : Images et fichiers en cache
+Valider</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Tester sur un autre navigateur</h3>
+                    <p>
+                        Si ça marche sur Edge mais pas sur Chrome (ou l’inverse), on sait déjà que le souci
+                        vient du navigateur ou de son profil.
+                    </p>
+                </article>
+
+                <article class="astuce">
+                    <h3>Tester en navigation privée</h3>
+                    <p>
+                        Permet de voir rapidement si le problème vient de la session ou des cookies,
+                        sans casser le profil de l’utilisateur.
+                    </p>
+                    <pre><code>Ctrl + Shift + N (Chrome / Edge)
+Ctrl + Shift + P (Firefox)</code></pre>
+                </article>
+
+                <p class="back-top"><a href="#top">↑ Remonter</a></p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Fait avec <span class="heart">❤️</span> par un futur tech — MemoTech évolue à chaque galère résolue.</p>
+    </footer>
+</body>
+</html>

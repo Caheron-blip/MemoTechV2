@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoTech - Système</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header id="top">
+        <h1>MemoTech</h1>
+        <p>Ta boîte à outils de technicien — simple, rapide, efficace.</p>
+    </header>
+
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="index.html">🌐 Réseau</a>
+            <a href="systeme.html" class="active">💻 Système</a>
+            <a href="imprimantes.html">🖨️ Imprimantes</a>
+            <a href="navigateur.html">🌍 Navigateur & Web</a>
+            <a href="contribuer.html">💡 Proposer</a>
+            <a href="outils.html">🛠️ Outils</a>
+        </div>
+    </nav>
+
+    <div class="search-container">
+        <div class="search-wrapper">
+            <input type="text" id="search-input" placeholder="🔍 Rechercher une commande ou une astuce...">
+        </div>
+        <button id="fav-filter-btn" class="fav-filter-btn" title="Filtrer mes favoris">⭐ Favoris</button>
+    </div>
+
+    <div class="container">
+        <main class="content">
+            <section>
+                <h2>Système (Windows / Linux)</h2>
+
+                <h3 class="sub-category">Windows</h3>
+
+                <article class="astuce">
+                    <h3>Redémarrer avant les gros diagnostics</h3>
+                    <p>
+                        Un redémarrage propre règle souvent les soucis de RAM pleine, services bloqués
+                        ou mises à jour en attente. Toujours commencer par là.
+                    </p>
+                </article>
+
+                <article class="astuce">
+                    <h3>Ouvrir vite le Gestionnaire des tâches</h3>
+                    <p>
+                        Quand « tout est bloqué », regarder CPU / RAM et les programmes gourmands
+                        donne déjà une bonne idée du problème.
+                    </p>
+                    <pre><code>Ctrl + Shift + Échap</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Forcer l’application des GPO</h3>
+                    <p>
+                        Après une modif dans l’AD (droits, groupes, etc.), on peut pousser les nouvelles règles
+                        sur le poste sans attendre.
+                    </p>
+                    <pre><code>gpupdate /force</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Vérifier les fichiers système</h3>
+                    <p>
+                        Quand Windows fait des trucs étranges (erreurs aléatoires, applis qui plantent),
+                        cette commande vérifie et répare certains fichiers système.
+                    </p>
+                    <pre><code>sfc /scannow</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Contrôler l’espace disque</h3>
+                    <p>
+                        Un disque C: plein peut tout ralentir et empêcher les mises à jour.
+                        Un petit tour dans les propriétés donne vite le ton.
+                    </p>
+                    <pre><code>Explorateur &gt; Ce PC &gt; Disque C:
+Clic droit &gt; Propriétés</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Nettoyer les fichiers temporaires</h3>
+                    <p>
+                        Sur un poste utilisé depuis longtemps, ça permet de gratter quelques gigas
+                        sans toucher aux documents perso.
+                    </p>
+                    <pre><code>Win + R
+taper : cleanmgr</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Connaître la version exacte de Windows</h3>
+                    <p>
+                        Avant de suivre un tuto ou d’installer un logiciel, c’est bien de savoir
+                        sur quelle version on tourne.
+                    </p>
+                    <pre><code>Win + R
+taper : winver</code></pre>
+                </article>
+
+                <h3 class="sub-category">Linux</h3>
+
+                <article class="astuce">
+                    <h3>Se repérer dans les dossiers</h3>
+                    <p>
+                        Les deux commandes de base pour savoir où tu es et lister les fichiers.
+                    </p>
+                    <pre><code>pwd
+ls -lah</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Vérifier l’espace disque</h3>
+                    <p>
+                        Réflexe quand un service ne démarre plus ou que les logs s’arrêtent.
+                    </p>
+                    <pre><code>df -h</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Voir quels dossiers prennent le plus de place</h3>
+                    <p>
+                        Avant de supprimer un peu au hasard, repérer les gros dossiers avec cette commande.
+                    </p>
+                    <pre><code>du -sh *</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Surveiller les processus et la charge</h3>
+                    <p>
+                        Quand un serveur répond au ralenti, tu vois vite qui mange le CPU / RAM.
+                    </p>
+                    <pre><code>top</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Lire les dernières lignes d’un log</h3>
+                    <p>
+                        En cas de bug ou de service qui refuse de démarrer, les dernières lignes du log
+                        sont souvent très parlantes.
+                    </p>
+                    <pre><code>tail -n 50 /var/log/syslog</code></pre>
+                </article>
+
+                <p class="back-top"><a href="#top">↑ Remonter</a></p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Fait avec <span class="heart">❤️</span> par un futur tech — MemoTech évolue à chaque galère résolue.</p>
+    </footer>
+</body>
+</html>

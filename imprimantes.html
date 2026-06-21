@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoTech - Imprimantes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header id="top">
+        <h1>MemoTech</h1>
+        <p>Ta boîte à outils de technicien — simple, rapide, efficace.</p>
+    </header>
+
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="index.html">🌐 Réseau</a>
+            <a href="systeme.html">💻 Système</a>
+            <a href="imprimantes.html" class="active">🖨️ Imprimantes</a>
+            <a href="navigateur.html">🌍 Navigateur & Web</a>
+            <a href="contribuer.html">💡 Proposer</a>
+            <a href="outils.html">🛠️ Outils</a>
+        </div>
+    </nav>
+
+    <div class="search-container">
+        <div class="search-wrapper">
+            <input type="text" id="search-input" placeholder="🔍 Rechercher une commande ou une astuce...">
+        </div>
+        <button id="fav-filter-btn" class="fav-filter-btn" title="Filtrer mes favoris">⭐ Favoris</button>
+    </div>
+
+    <div class="container">
+        <main class="content">
+            <section>
+                <h2>Imprimantes</h2>
+
+                <article class="astuce">
+                    <h3>Relancer le spouleur d’impression</h3>
+                    <p>
+                        Quand un document reste bloqué et empêche tous les autres de sortir,
+                        redémarrer le service de spouleur débloque souvent la situation.
+                    </p>
+                    <pre><code>net stop spooler
+net start spooler</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Vider une file d’attente bloquée</h3>
+                    <p>
+                        Si plusieurs documents sont coincés dans la file et que plus rien ne part vers l’imprimante.
+                    </p>
+                    <pre><code>Panneau de configuration &gt; Périphériques et imprimantes
+Clic droit sur l’imprimante &gt; Voir ce qui est en cours d’impression
+Sélectionner les documents &gt; Annuler</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Tester la connexion à une imprimante réseau</h3>
+                    <p>
+                        Avant de réinstaller des pilotes, vérifier déjà si le PC voit l’imprimante sur le réseau.
+                    </p>
+                    <pre><code>ping ADRESSE_IP_IMPRIMANTE</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Réinstaller proprement un pilote d’imprimante</h3>
+                    <p>
+                        Quand les impressions sortent mal, en mauvais format ou que l’imprimante
+                        disparaît parfois de la liste, repartir sur un pilote propre aide bien.
+                    </p>
+                    <pre><code>Panneau de configuration &gt; Périphériques et imprimantes
+Supprimer l’imprimante
+Réinstaller avec le pilote constructeur ou via Windows Update</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Vérifier l’imprimante sélectionnée</h3>
+                    <p>
+                        Très fréquent : l’utilisateur envoie le document sur une autre imprimante du réseau
+                        sans s’en rendre compte.
+                    </p>
+                    <pre><code>Dans l’application : Fichier &gt; Imprimer
+Contrôler l’imprimante sélectionnée
+Changer l’imprimante par défaut si besoin</code></pre>
+                </article>
+
+                <p class="back-top"><a href="#top">↑ Remonter</a></p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Fait avec <span class="heart">❤️</span> par un futur tech — MemoTech évolue à chaque galère résolue.</p>
+    </footer>
+</body>
+</html>

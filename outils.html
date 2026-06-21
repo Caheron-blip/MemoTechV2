@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoTech - Boîte à Outils</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header id="top">
+        <h1>MemoTech</h1>
+        <p>Ta boîte à outils de technicien — simple, rapide, efficace.</p>
+    </header>
+
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="index.html">🌐 Réseau</a>
+            <a href="systeme.html">💻 Système</a>
+            <a href="imprimantes.html">🖨️ Imprimantes</a>
+            <a href="navigateur.html">🌍 Navigateur & Web</a>
+            <a href="contribuer.html">💡 Proposer</a>
+            <a href="outils.html" class="active">🛠️ Outils</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="content">
+            <!-- ==========================================
+                 SECTION : CALCULATEUR IP
+                 ========================================== -->
+            <section>
+                <h2>🧮 Calculateur de sous-réseau IP</h2>
+                <div class="form-card">
+                    <form id="ip-calc-form">
+                        <div class="form-group">
+                            <label for="ip-address">Adresse IP de l'hôte</label>
+                            <input type="text" id="ip-address" class="form-control" placeholder="Ex: 192.168.1.50" value="192.168.1.50" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ip-cidr">Masque de sous-réseau (notation CIDR)</label>
+                            <select id="ip-cidr" class="form-control">
+                                <option value="32">/32 (255.255.255.255) - Hôte unique</option>
+                                <option value="31">/31 (255.255.255.254) - Liaison Point-à-point</option>
+                                <option value="30">/30 (255.255.255.252) - Petit WAN (2 hôtes)</option>
+                                <option value="29">/29 (255.255.255.248) - 6 hôtes</option>
+                                <option value="28">/28 (255.255.255.240) - 14 hôtes</option>
+                                <option value="27">/27 (255.255.255.224) - 30 hôtes</option>
+                                <option value="26">/26 (255.255.255.192) - 62 hôtes</option>
+                                <option value="25">/25 (255.255.255.128) - 126 hôtes</option>
+                                <option value="24" selected>/24 (255.255.255.0) - Classe C standard (254 hôtes)</option>
+                                <option value="23">/23 (255.255.254.0) - 510 hôtes</option>
+                                <option value="22">/22 (255.255.252.0) - 1022 hôtes</option>
+                                <option value="21">/21 (255.255.248.0) - 2046 hôtes</option>
+                                <option value="20">/20 (255.255.240.0) - 4094 hôtes</option>
+                                <option value="19">/19 (255.255.224.0) - 8190 hôtes</option>
+                                <option value="18">/18 (255.255.192.0) - 16382 hôtes</option>
+                                <option value="17">/17 (255.255.128.0) - 32766 hôtes</option>
+                                <option value="16">/16 (255.255.0.0) - Classe B standard (65534 hôtes)</option>
+                                <option value="8">/8 (255.0.0.0) - Classe A standard</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn">Calculer le sous-réseau</button>
+                    </form>
+
+                    <!-- Zone de résultats dynamique -->
+                    <div id="ip-calc-results" style="display: none;">
+                        <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-color);">
+                        <h3 style="margin-bottom: 12px;">📊 Paramètres réseau calculés</h3>
+                        
+                        <div class="calc-grid">
+                            <div class="calc-result-card">
+                                <span class="label">Adresse Réseau</span>
+                                <span class="val" id="res-net">--</span>
+                            </div>
+                            <div class="calc-result-card">
+                                <span class="label">Première IP</span>
+                                <span class="val" id="res-first">--</span>
+                            </div>
+                            <div class="calc-result-card">
+                                <span class="label">Dernière IP</span>
+                                <span class="val" id="res-last">--</span>
+                            </div>
+                            <div class="calc-result-card">
+                                <span class="label">Broadcast (Diffusion)</span>
+                                <span class="val" id="res-broad">--</span>
+                            </div>
+                            <div class="calc-result-card">
+                                <span class="label">Masque Masqué</span>
+                                <span class="val" id="res-mask">--</span>
+                            </div>
+                            <div class="calc-result-card">
+                                <span class="label">Nombre d'hôtes</span>
+                                <span class="val" id="res-hosts">--</span>
+                            </div>
+                        </div>
+
+                        <div class="calc-note" id="calc-note-text">
+                            Remarque : Cette adresse identifie ton réseau et ne peut pas être attribuée à une machine.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 SECTION : GENERATEUR DE MOT DE PASSE
+                 ========================================== -->
+            <section>
+                <h2>🔑 Générateur de mots de passe sécurisés</h2>
+                <div class="form-card">
+                    <div class="password-display-wrapper">
+                        <input type="text" id="pwd-output" class="form-control pwd-display" readonly placeholder="Clique sur Générer...">
+                        <button id="pwd-copy-btn" class="btn btn-success">📋 Copier</button>
+                    </div>
+
+                    <!-- Barre de force -->
+                    <div class="strength-container">
+                        <div class="strength-bar-wrapper">
+                            <div id="strength-bar" class="strength-bar"></div>
+                        </div>
+                        <span id="strength-text" class="strength-text">Force : --</span>
+                    </div>
+
+                    <!-- Longueur du mot de passe -->
+                    <div class="form-group">
+                        <label for="pwd-length" style="display: flex; justify-content: space-between;">
+                            <span>Longueur du mot de passe</span>
+                            <span id="length-val" style="font-weight: bold; color: var(--primary);">12</span>
+                        </label>
+                        <input type="range" id="pwd-length" class="form-control" min="8" max="30" value="12" style="padding: 0; cursor: pointer;">
+                    </div>
+
+                    <!-- Options de caractères -->
+                    <div class="options-grid">
+                        <label class="checkbox-group">
+                            <input type="checkbox" id="opt-upper" checked> Majuscules (A-Z)
+                        </label>
+                        <label class="checkbox-group">
+                            <input type="checkbox" id="opt-lower" checked> Minuscules (a-z)
+                        </label>
+                        <label class="checkbox-group">
+                            <input type="checkbox" id="opt-numbers" checked> Chiffres (0-9)
+                        </label>
+                        <label class="checkbox-group">
+                            <input type="checkbox" id="opt-specials" checked> Symboles (!@#$...)
+                        </label>
+                    </div>
+
+                    <button id="pwd-generate-btn" class="btn">⚡ Générer le mot de passe</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Fait avec <span class="heart">❤️</span> par un futur tech — MemoTech évolue à chaque galère résolue.</p>
+    </footer>
+</body>
+</html>

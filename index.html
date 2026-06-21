@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoTech - Réseau</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header id="top">
+        <h1>MemoTech</h1>
+        <p>Ta boîte à outils de technicien — simple, rapide, efficace.</p>
+    </header>
+
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="index.html" class="active">🌐 Réseau</a>
+            <a href="systeme.html">💻 Système</a>
+            <a href="imprimantes.html">🖨️ Imprimantes</a>
+            <a href="navigateur.html">🌍 Navigateur & Web</a>
+            <a href="contribuer.html">💡 Proposer</a>
+            <a href="outils.html">🛠️ Outils</a>
+        </div>
+    </nav>
+
+    <div class="search-container">
+        <div class="search-wrapper">
+            <input type="text" id="search-input" placeholder="🔍 Rechercher une commande ou une astuce...">
+        </div>
+        <button id="fav-filter-btn" class="fav-filter-btn" title="Filtrer mes favoris">⭐ Favoris</button>
+    </div>
+
+    <div class="container">
+        <main class="content">
+            <section>
+                <h2>Réseau</h2>
+
+                <article class="astuce">
+                    <h3>Vider le cache DNS (Windows)</h3>
+                    <p>
+                        Utile quand tout le monde accède à un site sauf ce poste, ou quand le navigateur
+                        affiche des erreurs alors que la connexion semble bonne.
+                    </p>
+                    <pre><code>ipconfig /flushdns</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Ping en continu pour voir les coupures</h3>
+                    <p>
+                        Pratique quand la connexion décroche de temps en temps. Tu lances le ping,
+                        tu touches au câble, à la box, au switch, et tu vois en direct si ça coupe.
+                    </p>
+                    <pre><code>ping 8.8.8.8 -t</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Voir IP, passerelle et DNS (Windows)</h3>
+                    <p>
+                        Premier réflexe : vérifier si le poste a une IP correcte, une passerelle et un DNS.
+                        Beaucoup de problèmes se voient déjà ici.
+                    </p>
+                    <pre><code>ipconfig /all</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Renouveler l’adresse IP (Windows)</h3>
+                    <p>
+                        Après un changement de box ou de plage réseau, si le poste garde son ancienne IP,
+                        tu peux le forcer à en demander une nouvelle.
+                    </p>
+                    <pre><code>ipconfig /release
+ipconfig /renew</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Tester la résolution DNS</h3>
+                    <p>
+                        Si le ping par IP marche mais pas par nom (par exemple google.fr),
+                        il est temps de vérifier ce que répond le DNS.
+                    </p>
+                    <pre><code>nslookup google.fr</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Voir où le trafic se bloque (tracert)</h3>
+                    <p>
+                        Quand un site ou un serveur est inaccessible, cette commande montre sur quel « hop »
+                        ça coince (box, routeur, pare-feu, etc.).
+                    </p>
+                    <pre><code>tracert 8.8.8.8</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Tester rapidement la connexion (Linux)</h3>
+                    <p>
+                        Sur un serveur ou une machine Linux, même principe : on vérifie d’abord que ça répond
+                        vers Internet et vers un nom de domaine.
+                    </p>
+                    <pre><code>ping -c 4 8.8.8.8
+ping -c 4 google.fr</code></pre>
+                </article>
+
+                <article class="astuce">
+                    <h3>Voir les interfaces réseau et leurs IP (Linux)</h3>
+                    <p>
+                        Si la machine ne répond pas sur le réseau, vérifier si l’interface est up
+                        et si l’adresse IP est cohérente.
+                    </p>
+                    <pre><code>ip a</code></pre>
+                </article>
+
+                <p class="back-top"><a href="#top">↑ Remonter</a></p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Fait avec <span class="heart">❤️</span> par un futur tech — MemoTech évolue à chaque galère résolue.</p>
+    </footer>
+</body>
+</html>
